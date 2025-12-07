@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fold & Fashion — GlamFrame Studio</title>
+  <meta name="description" content="Professional Photography, Video Editing, Makeover & Saree Draping Services" />
+  <style>
+    /* ---------- Reset & base ---------- */
+    :root{
+      --accent:#ff476f;
+      --muted:#6b7280;
+      --bg:#fbfbfb;
+      --card:#ffffff;
+      --maxw:1100px;
+      --radius:12px;
+      --shadow: 0 6px 20px rgba(16,24,40,0.08);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding-bottom:40px;
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%;height:auto;display:block}
+
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 20px;}
+
+    /* ---------- Header ---------- */
+    header{
+      background:transparent;
+      position:sticky;
+      top:0;
+      z-index:60;
+      backdrop-filter: blur(6px);
+      padding:14px 0;
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+      font-size:18px;
+    }
+    .logo-mark{
+      width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,#ff9aa2,#ff476f);display:flex;align-items:center;justify-content:center;color:white;font-weight:800;
+      box-shadow:0 6px 18px rgba(255,71,111,0.15);
+    }
+
+    nav ul{
+      display:flex;
+      gap:20px;
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+    nav a{color:#111827;font-weight:600}
+    .cta{
+      margin-left:12px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 16px;
+      border-radius:10px;
+      background:var(--card);
+      border:1px solid rgba(16,24,40,0.06);
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btn--accent{
+      background:var(--accent);
+      color:white;
+      box-shadow: 0 8px 24px rgba(255,71,111,0.18);
+      border:none;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero{
+      margin-top:20px;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      background:linear-gradient(180deg, #fff 0%, #fafafa 100%);
+      display:flex;
+      min-height:420px;
+      align-items:center;
+    }
+    .hero-inner{display:flex;width:100%;align-items:center;gap:40px;padding:48px;}
+    .hero-left{flex:1;max-width:720px}
+    .hero h1{font-size:44px;margin:0 0 12px;line-height:1.02}
+    .hero p{color:var(--muted);margin:0 0 22px;font-size:16px}
+    .hero .actions{display:flex;gap:12px}
+    .hero .explore{padding:12px 18px;border-radius:10px;border:1px solid rgba(16,24,40,0.06);background:white;cursor:pointer;font-weight:600}
+
+    .hero-media{
+      width:420px;height:280px;border-radius:12px;overflow:hidden;background:#111;
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;
+      box-shadow:0 12px 30px rgba(17,24,39,0.12);
+      flex-shrink:0;
+    }
+    .hero-media video{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* ---------- Services ---------- */
+    section{margin-top:36px}
+    .section-title{font-size:20px;margin:0 0 16px;font-weight:700}
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:16px;
+    }
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:18px;
+      box-shadow:var(--shadow);
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+    }
+    .card .icon{
+      width:72px;height:72px;border-radius:10px;background:#f3f4f6;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:#374151;
+    }
+    .card h3{margin:0 0 6px;font-size:18px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .card a{display:inline-block;margin-top:10px;font-weight:700;color:var(--accent)}
+
+    /* ---------- Portfolio ---------- */
+    .portfolio-controls{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+    .filter-btn{padding:8px 12px;border-radius:999px;background:white;border:1px solid rgba(16,24,40,0.06);cursor:pointer;font-weight:600}
+    .filter-btn.active{background:var(--accent);color:white;border:none}
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+    }
+    .item{
+      position:relative;
+      overflow:hidden;
+      border-radius:10px;
+      background:#e9ecef;
+      min-height:140px;
+    }
+    .item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+    .item:hover img{transform:scale(1.06)}
+    .overlay{
+      position:absolute;inset:0;background:linear-gradient(180deg,transparent, rgba(0,0,0,0.35));
+      display:flex;align-items:flex-end;padding:12px;color:white;font-weight:700;opacity:0;transition:opacity .18s ease;
+    }
+    .item:hover .overlay{opacity:1}
+
+    /* ---------- Testimonials ---------- */
+    .testimonials{
+      display:flex;
+      gap:12px;
+      align-items:stretch;
+    }
+    .testimonial{
+      background:var(--card);
+      border-radius:12px;padding:18px;box-shadow:var(--shadow);flex:1;
+      display:flex;gap:14px;align-items:flex-start;
+    }
+    .avatar{width:64px;height:64px;border-radius:50%;background:#f3f4f6}
+    .stars{color:var(--accent)}
+
+    /* carousel controls */
+    .carousel-controls{display:flex;gap:8px;margin-top:12px;align-items:center}
+    .smallbtn{padding:8px;border-radius:8px;background:white;border:1px solid rgba(16,24,40,0.06);cursor:pointer}
+
+    /* ---------- Contact ---------- */
+    .contact-grid{display:grid;grid-template-columns:1fr 380px;gap:18px;align-items:start}
+    form{background:var(--card);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+    form .row{display:flex;gap:8px}
+    label{display:block;font-size:13px;margin-bottom:6px;color:#111827;font-weight:600}
+    input[type="text"], input[type="email"], input[type="tel"], textarea{
+      width:100%;padding:10px;border-radius:8px;border:1px solid rgba(16,24,40,0.06);font-size:14px;
+    }
+    textarea{min-height:120px;resize:vertical}
+    .map-placeholder{background:#e9ecef;border-radius:12px;padding:0;overflow:hidden;height:100%;display:flex;align-items:center;justify-content:center}
+
+    /* ---------- Footer ---------- */
+    footer{margin-top:36px;padding:28px 0;color:var(--muted)}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:980px){
+      .gallery{grid-template-columns:repeat(3,1fr)}
+      .hero-media{display:none}
+      .services-grid{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+      .testimonials{flex-direction:column}
+    }
+    @media (max-width:640px){
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .services-grid{grid-template-columns:1fr}
+      nav ul{display:none}
+      header .nav{justify-content:space-between}
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav" role="navigation" aria-label="Main Navigation">
+      <div class="logo" aria-hidden="false">
+        <div class="logo-mark" aria-hidden="true">F&F</div>
+        <div>
+          <div style="font-size:14px;color:var(--muted)">Fold and Fashion</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">GlamFrame Studio</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#home" onclick="scrollToSection(event,'home')">Home</a></li>
+          <li><a href="#services" onclick="scrollToSection(event,'services')">Services</a></li>
+          <li><a href="#portfolio" onclick="scrollToSection(event,'portfolio')">Portfolio</a></li>
+          <li><a href="#about" onclick="scrollToSection(event,'about')">About</a></li>
+          <li><a href="#contact" onclick="scrollToSection(event,'contact')">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex;align-items:center">
+        <button class="btn" onclick="document.getElementById('contactForm').scrollIntoView({behavior:'smooth'})">Book Now</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="home">
+
+    <!-- HERO -->
+    <section class="hero" aria-label="Hero">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <h1>Capture, Create & Transform Your Moments</h1>
+          <p>Professional Photography, Cinematic Video Editing, Makeover & Saree Draping Services — All in One Place.</p>
+          <div class="actions">
+            <button class="hero-cta explore" onclick="scrollToSection(event,'services')">Explore Services</button>
+            <button class="btn">View Portfolio</button>
+          </div>
+        </div>
+        <div class="hero-media" aria-hidden="true">
+          <!-- Replace with <video autoplay muted loop playsinline> if you want -->
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='840' height='560'><rect fill='%23111' width='100%' height='100%'/><text x='50%' y='50%' fill='%23fff' font-size='22' font-family='Arial' text-anchor='middle' dominant-baseline='middle'>Hero media placeholder<br/>Replace with image or video</text></svg>" alt="Hero media placeholder"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" aria-label="Services">
+      <h2 class="section-title">Services</h2>
+      <div class="services-grid">
+        <article class="card" aria-labelledby="svc-photography">
+          <div class="icon">📷</div>
+          <div>
+            <h3 id="svc-photography">Photography</h3>
+            <p>Studio & outdoor photoshoots for personal, fashion, and events.</p>
+            <a href="#portfolio" onclick="applyFilter('Photography')">Learn More →</a>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="svc-video">
+          <div class="icon">🎬</div>
+          <div>
+            <h3 id="svc-video">Video Editing</h3>
+            <p>Professional cinematic editing for reels, events, and short films.</p>
+            <a href="#portfolio" onclick="applyFilter('Video')">Learn More →</a>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="svc-makeover">
+          <div class="icon">💄</div>
+          <div>
+            <h3 id="svc-makeover">Makeover</h3>
+            <p>Bridal, fashion, and personal styling by expert artists.</p>
+            <a href="#portfolio" onclick="applyFilter('Makeover')">Learn More →</a>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="svc-saree">
+          <div class="icon">👗</div>
+          <div>
+            <h3 id="svc-saree">Saree Draping</h3>
+            <p>Traditional & modern saree draping for events and weddings.</p>
+            <a href="#portfolio" onclick="applyFilter('Saree')">Learn More →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" aria-label="Portfolio">
+      <h2 class="section-title">Portfolio</h2>
+      <div class="portfolio-controls" role="toolbar" aria-label="Portfolio filters">
+        <button class="filter-btn active" data-filter="All" onclick="filterGallery(event)">All</button>
+        <button class="filter-btn" data-filter="Photography" onclick="filterGallery(event)">Photography</button>
+        <button class="filter-btn" data-filter="Video" onclick="filterGallery(event)">Video</button>
+        <button class="filter-btn" data-filter="Makeover" onclick="filterGallery(event)">Makeover</button>
+        <button class="filter-btn" data-filter="Saree" onclick="filterGallery(event)">Saree Draping</button>
+      </div>
+
+      <div class="gallery" id="gallery">
+        <!-- portfolio items (use your own images) -->
+        <div class="item" data-category="Photography" title="Bridal Shoot">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=1200&q=60&auto=format&fit=crop" alt="Bridal shoot">
+          <div class="overlay">Bridal Shoot — Photography</div>
+        </div>
+        <div class="item" data-category="Video" title="Event Edit">
+          <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=1200&q=60&auto=format&fit=crop" alt="Event edit">
+          <div class="overlay">Event Edit — Video</div>
+        </div>
+        <div class="item" data-category="Makeover" title="Makeover">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1200&q=60&auto=format&fit=crop" alt="Makeover">
+          <div class="overlay">Makeover — Styling</div>
+        </div>
+        <div class="item" data-category="Saree" title="Saree Draping">
+          <img src="https://images.unsplash.com/photo-1580128637071-eb0a3a0c6b3e?w=1200&q=60&auto=format&fit=crop" alt="Saree draping">
+          <div class="overlay">Saree Draping — Traditional</div>
+        </div>
+
+        <div class="item" data-category="Photography" title="Portrait">
+          <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=1200&q=60&auto=format&fit=crop" alt="Portrait">
+          <div class="overlay">Portrait — Photography</div>
+        </div>
+        <div class="item" data-category="Video" title="Short Film">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200&q=60&auto=format&fit=crop" alt="Short film">
+          <div class="overlay">Short Film — Video</div>
+        </div>
+        <div class="item" data-category="Makeover" title="Bridal Makeup">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=1200&q=60&auto=format&fit=crop" alt="Bridal makeup">
+          <div class="overlay">Bridal Makeup — Makeover</div>
+        </div>
+        <div class="item" data-category="Saree" title="Modern Draping">
+          <img src="https://images.unsplash.com/photo-1519741491595-9f8f8e6c6634?w=1200&q=60&auto=format&fit=crop" alt="Modern draping">
+          <div class="overlay">Modern Draping — Saree</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section aria-label="Testimonials">
+      <h2 class="section-title">Testimonials</h2>
+
+      <div id="testimonialsWrapper">
+        <div class="testimonials" id="testimonials">
+          <!-- slides inserted by JS -->
+        </div>
+
+        <div class="carousel-controls">
+          <button class="smallbtn" id="prevTestimonial" aria-label="Previous testimonial">◀</button>
+          <button class="smallbtn" id="nextTestimonial" aria-label="Next testimonial">▶</button>
+          <div style="margin-left:auto;color:var(--muted);font-size:13px">Client feedback</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-label="Contact">
+      <h2 class="section-title">Contact / Booking</h2>
+      <div class="contact-grid" style="margin-bottom:20px">
+        <form id="contactForm" onsubmit="submitContact(event)" aria-label="Contact form">
+          <div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:12px">
+            <div style="flex:1">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" required placeholder="Your name" />
+            </div>
+            <div style="flex:1">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" required placeholder="+91 98765 43210" />
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com" />
+          </div>
+
+          <div style="margin-bottom:12px">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us about your shoot / booking"></textarea>
+          </div>
+
+          <div style="display:flex;gap:10px;align-items:center">
+            <button class="btn btn--accent" type="submit">Book Your Session Now</button>
+            <div id="contactStatus" style="color:var(--muted);font-size:14px"></div>
+          </div>
+        </form>
+
+        <div class="map-placeholder" aria-hidden="true">
+          <!-- Replace with an actual map iframe or studio image -->
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='760' height='400'><rect fill='%23e9ecef' width='100%' height='100%'/><text x='50%' y='50%' fill='%23888' font-size='20' font-family='Arial' text-anchor='middle' dominant-baseline='middle'>Map / Studio Image</text></svg>" alt="Map placeholder"/>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="logo-mark" style="width:36px;height:36px;font-size:12px">F&F</div>
+        <div>
+          <div style="font-weight:700">Fold and Fashion</div>
+          <div style="font-size:12px;color:var(--muted)">GlamFrame Studio</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:16px;align-items:center">
+        <nav aria-label="Footer Links">
+          <a href="#home" onclick="scrollToSection(event,'home')" style="margin-right:10px">Home</a>
+          <a href="#services" onclick="scrollToSection(event,'services')" style="margin-right:10px">Services</a>
+          <a href="#portfolio" onclick="scrollToSection(event,'portfolio')" style="margin-right:10px">Portfolio</a>
+          <a href="#contact" onclick="scrollToSection(event,'contact')">Contact</a>
+        </nav>
+
+        <div style="display:flex;gap:10px;margin-left:16px">
+          <!-- simple SVG icons -->
+          <a href="#" aria-label="Instagram" title="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;background:white;border:1px solid rgba(16,24,40,0.06)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5z" stroke="#111827" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z" stroke="#111827" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+          <a href="#" aria-label="YouTube" title="YouTube" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;background:white;border:1px solid rgba(16,24,40,0.06)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 7.5a2.5 2.5 0 00-2.5-2.5H4.5A2.5 2.5 0 002 7.5v9A2.5 2.5 0 004.5 19h15A2.5 2.5 0 0022 16.5v-9z" stroke="#111827" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 9.5l5 3-5 3V9.5z" stroke="#111827" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+          <a href="#" aria-label="WhatsApp" title="WhatsApp" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;background:white;border:1px solid rgba(16,24,40,0.06)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5A9.5 9.5 0 1111.5 2 9.5 9.5 0 0121 11.5z" stroke="#111827" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M17 15.5l-2-1a2 2 0 01-1-1l-.5-2.5L9.5 11a4 4 0 00-.5 2 4 4 0 004 4l1 .2 2 .8z" stroke="#111827" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
